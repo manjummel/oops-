@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Smart Task Prioritizer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>AI Smart Task Prioritizer</h1>
+      <p>Enter tasks in plain English or via the form to rank them and build your daily plan.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-banner" class="banner hidden" role="status"></div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Plain-English Entry</h2>
+        <form id="parse-form" novalidate>
+          <label for="plain-text">Describe your task</label>
+          <textarea id="plain-text" rows="3" placeholder="e.g. Finish the database assignment by Friday, very important, 2 hours"></textarea>
+          <div id="parse-error" class="error-text"></div>
+          <button type="submit" id="parse-btn" class="btn btn-secondary">Extract Task Draft</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 id="form-title">Add Task</h2>
+        <div id="draft-notice" class="notice hidden">Draft loaded from text. Review or edit before saving.</div>
+        <form id="task-form" novalidate>
+          <input type="hidden" id="task-id">
+
+          <label for="title">Title *</label>
+          <input type="text" id="title" required placeholder="e.g. Complete database assignment">
+
+          <label for="description">Description</label>
+          <textarea id="description" rows="2" placeholder="Optional details"></textarea>
+
+          <div class="row">
+            <div class="field">
+              <label for="deadline">Deadline</label>
+              <input type="date" id="deadline">
+            </div>
+            <div class="field">
+              <label for="importance">Importance (1–5) *</label>
+              <input type="number" id="importance" min="1" max="5" step="1" value="3" required>
+            </div>
+            <div class="field">
+              <label for="effortHours">Effort (hours) *</label>
+              <input type="number" id="effortHours" min="0" step="0.25" value="1" required>
+            </div>
+          </div>
+
+          <div id="form-error" class="error-text"></div>
+          <div class="actions">
+            <button type="submit" id="save-btn" class="btn btn-primary">Save Task</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-ghost hidden">Cancel</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Ranked Tasks</h2>
+        <button type="button" id="refresh-btn" class="btn btn-ghost">Refresh</button>
+      </div>
+      <div id="task-list" class="task-list">
+        <p class="muted">Loading tasks...</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Daily Schedule</h2>
+      <form id="plan-form" class="inline-form" novalidate>
+        <div class="field">
+          <label for="available-hours">Available Hours *</label>
+          <input type="number" id="available-hours" min="0" step="0.5" value="4" required>
+        </div>
+        <button type="submit" id="plan-btn" class="btn btn-primary">Generate Plan</button>
+      </form>
+      <div id="plan-error" class="error-text"></div>
+      <div id="plan-output" class="plan-output">
+        <p class="muted">Enter available hours and click Generate Plan.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
